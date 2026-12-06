@@ -1,0 +1,34 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: lab
+      MYSQL_USER: labuser
+      MYSQL_PASSWORD: labpass
+    volumes:
+      # Dizin mount: tek-dosya mount macOS'ta sed/yeniden-yazma sonrası kırılıyor (inode değişimi).
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ulabuser", "-plabpass"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - "127.0.0.1:8088:80"
+    environment:
+      DB_HOST: db
+      DB_USER: labuser
+      DB_PASS: labpass
+    volumes:
+      - ./web/html:/var/www/html:ro
+      - ./web/inc:/var/www/inc:ro
+      - ./db:/var/www/sql:ro
+    depends_on:
+      db:
+        condition: service_healthy
