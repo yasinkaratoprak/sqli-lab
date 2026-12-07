@@ -38,7 +38,7 @@ Bu uygulama **bilerek güvensiz** yazıldı. Yalnızca izole, yetkili bir ortamd
 ## Hızlı başlangıç
 
 ```bash
-git clone https://github.com/<kullanıcı-adınız>/sqli-lab.git
+git clone https://github.com/yasinkaratoprak/sqli-lab.git
 cd sqli-lab
 docker compose up -d --build
 ```
